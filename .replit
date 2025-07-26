@@ -17,3 +17,22 @@ publicDir = "dist"
 [[ports]]
 localPort = 5173
 externalPort = 80
+
+[workflows]
+
+[[workflows.workflow]]
+name = "Run server"
+mode = "sequential"
+author = 25558269
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "ls"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd ./solutions/visitor-counter-api/"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "ls"
