@@ -15,24 +15,38 @@ build = ["npm", "run", "build"]
 publicDir = "dist"
 
 [[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
 localPort = 5173
 externalPort = 80
 
 [workflows]
+runButton = "Start API and Test"
 
 [[workflows.workflow]]
-name = "Run server"
-mode = "sequential"
+name = "Start Visitor API"
 author = 25558269
+mode = "sequential"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "ls"
+args = "cd ./solutions/visitor-counter-api/ && npm install"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd ./solutions/visitor-counter-api/"
+args = "cd ./solutions/visitor-counter-api/ && npm start"
+
+[[workflows.workflow]]
+name = "API with Live Testing"
+author = 25558269
+mode = "parallel"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "ls"
+args = "cd ./solutions/visitor-counter-api/ && npm install && npm start"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "while true; do sleep 3; echo \"=== Testing at $(date) ===\"; curl http://localhost:3000/visits; echo \"\"; curl -X POST http://localhost:3000/visits; echo \"\"; echo \"\"; done"
