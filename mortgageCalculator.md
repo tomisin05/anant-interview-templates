@@ -1,4 +1,4 @@
-# Mortgage Calculator Widget
+# Mortgage Calculator
 
 ## Overview
 

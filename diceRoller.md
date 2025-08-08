@@ -1,4 +1,4 @@
-# Dice Roller App
+# Dice Roller
 
 Build a dice roller app that simulates the results of rolling a specified number of 6-sided dice.
 
